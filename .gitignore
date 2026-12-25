@@ -1,0 +1,13 @@
+# Private data and credentials must stay local.
+.env
+.env.*
+*.env
+*.env.*
+*.pem
+*.key
+*-backup.json
+*-archive.json
+Red-Ledger-QA-fixture.json
+node_modules/
+.DS_Store
+.openai/

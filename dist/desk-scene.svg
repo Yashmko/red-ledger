@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 168" preserveAspectRatio="xMidYMax meet">
+<g stroke="#281b16" stroke-linejoin="round" stroke-linecap="round">
+<!-- slanted table, grain scratches, desk shadow -->
+<path d="M-20 104L1287 92 1300 170H-20Z" fill="#9c6340" stroke-width="5"/>
+<path d="M-5 135L1286 122 1300 168H-10Z" fill="#633c2c" stroke-width="4"/>
+<path d="M6 147L171 138 295 143m165-8l147-5 115 5m133 0l165-11 204 7M16 158l183-7m265 9l162-12 162 4m235 1l93-9" fill="none" stroke="#ba8752" stroke-width="2.4" opacity=".72"/>
+<!-- skewed books and paper bundle -->
+<g transform="translate(100 16) rotate(-5)">
+<path d="M-20 65l137-8 77 24-7 49L-8 137z" fill="#49372b" stroke-width="4"/>
+<path d="M-13 80l196 0-5 34L-4 124z" fill="#be995d" stroke-width="3"/>
+<path d="M4 91l165-2M5 101l160-3M7 114l152-7" fill="none" stroke="#755237" stroke-width="2"/>
+<path d="M-21 64L121 48l78 18-14 17L-12 83z" fill="#ae5940" stroke-width="4"/>
+<path d="M9 60l-3-38L163 8l-4 52-49 10z" fill="#f0ca86" stroke-width="3"/>
+<path d="M19 23l104-7 22 9M24 34l75-8m-72 20l105-14M43 57l55-14" stroke="#8e653e" stroke-width="2" fill="none"/>
+<path d="M20 19l31-17 25 2-13 64-18 3z" fill="#d7a554" stroke-width="2"/>
+</g>
+<!-- crooked coffee cup, heavy ink with irregular rim + chunky side shadows -->
+<g transform="translate(349 24) rotate(6)">
+<path d="M-20 103Q33 80 103 103l3 10q-62 25-128 2z" fill="#442c22" stroke-width="3"/>
+<path d="M58 38Q111 26 100 69q-5 24-35 25l-5-15q24-4 25-23 1-12-16-6z" fill="#bf783e" stroke-width="4"/>
+<path d="M-1 28Q37 18 73 30l-7 69q-28 16-57-3z" fill="#d6a55b" stroke-width="4.5"/>
+<path d="M9 36l14 1 3 51 27 14q-29 8-44-6z" fill="#93623c" stroke="none"/>
+<path d="M0 28q30-19 73 2l-3 10q-32 13-67 0z" fill="#f5d28e" stroke-width="4"/>
+<path d="M8 29q25-10 54 1-11 9-28 9T8 29z" fill="#3f271c" stroke-width="2.6"/>
+<path d="M54 56l7-4m-8 14l4-5m-35 27l3 6" fill="none" stroke="#6e4630" stroke-width="2"/>
+<path d="M22 54q10 4 19 0l-4 17-11 3z" fill="#ead0a2" stroke="#815331" stroke-width="1.5"/>
+<path d="M27 11q-14-9-5-20m21 13Q54-5 44-16" stroke="#efd49b" stroke-width="3" opacity=".66" fill="none"/>
+</g>
+<!-- messy photos and scraps -->
+<g transform="translate(532 94) rotate(-10)"><path d="M-8-5l93-3 2 54-95-3z" fill="#e3c38b" stroke-width="3"/><path d="M1 2l73-1v29L5 32z" fill="#796345" stroke-width="2"/><path d="M8 25l25-18 13 12L60 7l12 21z" fill="#3d3c30" stroke-width="1.5"/></g>
+<g transform="translate(610 110) rotate(12)"><path d="M-9-27l96 6-9 54-81-3z" fill="#d7af73" stroke-width="3"/><path d="M8-12l55 4M7 1l44 3M8 13l65-1" stroke="#79553b" stroke-width="2" fill="none"/></g>
+<!-- cartoon walkie-talkie rather than photorealistic radio -->
+<g transform="translate(1020 4) rotate(-8)">
+<path d="M-12 43l9-35 10 1 4 43z" fill="#35332c" stroke-width="3.5"/>
+<path d="M90 37l31-38 7 5-20 42" fill="#ad885a" stroke-width="3.8"/>
+<path d="M-19 43L99 34l22 16-1 92-135 5-12-11z" fill="#3d433a" stroke-width="4.5"/>
+<path d="M102 44l19 6-1 92-18-6z" fill="#252c29" stroke-width="3"/>
+<path d="M-15 58l91-7 3 39-96 5z" fill="#242a26" stroke-width="3.5"/>
+<path d="M-8 61l69-3 2 25-74 4z" fill="#7bada0" stroke-width="2.2"/>
+<path d="M0 72l13 0 7 4 8-10 12 9 15-5" stroke="#3d6259" stroke-width="2.5" fill="none"/>
+<path d="M-11 106l57-4m-56 13l57-5m-55 14l55-4m-54 13l53-5" stroke-width="4.2" fill="none"/>
+<path d="M87 52q20 2 17 19-4 17-20 12-14-6-9-20 3-8 12-11z" fill="#b58a58" stroke-width="3.8"/>
+<path d="M88 56l-4 13" stroke-width="3.2"/>
+<path d="M84 99q14-4 19 9 1 12-12 16-14 0-16-11 0-10 9-14z" fill="#a88056" stroke-width="3"/>
+<path d="M-21 49l36-5m-35 51l1 32m94-82l22 0" stroke="#b4a16c" stroke-width="2" fill="none"/>
+<path d="M118 132q34 17 57 5l19 4" fill="none" stroke="#2c251d" stroke-width="4"/>
+</g>
+<!-- red pencil -->
+<g transform="translate(754 136) rotate(-6)"><path d="M0 0l89-5 15 4-14 7L0 9-12 5z" fill="#bd5039" stroke-width="2.5"/><path d="M89-5l15 4-14 7" fill="#e3bc85" stroke-width="2.3"/><path d="M99-2l5 1-5 3" fill="#30231b" stroke-width="1.5"/></g>
+</g></svg>

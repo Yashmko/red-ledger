@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21180f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="A private, offline-first wall for your thoughts.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="handwriting.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="style.css"><title>Red Ledger — Idea Wall</title>
+</head>
+<body>
+<div class="room-stage" aria-hidden="true"></div>
+<main id="desk" class="game-desk">
+ <aside class="tools game-menu" aria-label="Board tools">
+  <button type="button" id="sidebarToggle" class="game-title" aria-label="Collapse sidebar" title="Fold or unfold the tool menu" aria-controls="sidebarContents" aria-expanded="true"><span class="title-red">Red</span><span class="title-ledger">Ledger</span><small>personal archive</small></button>
+  <div id="sidebarContents">
+  <button id="boardsBtn" class="board-choice" title="Manage boards" aria-label="Manage boards"><span id="boardName">Idea Wall</span> <span aria-hidden="true">▾</span></button>
+  <div id="count" class="quiet archive-count"></div>
+  <div class="menu-actions">
+  <button class="tool" data-add="note" title="Add note (N)"><b>✎</b><span>Write a note</span></button>
+  <button class="tool" data-add="photo" title="Add photo"><b>▧</b><span>Pin a photo</span></button>
+  <button class="tool" data-add="link" title="Add web link"><b>↗</b><span>Add a link</span></button>
+  <button class="tool" data-add="file" title="Attach file"><b>▤</b><span>Add a file</span></button>
+  <span class="ink-divider" aria-hidden="true"></span>
+  <button class="tool" id="connectBtn" title="Connect two cards (C)" aria-pressed="false"><b>⌁</b><span>Tie a string</span></button>
+  <button class="tool" id="traceBtn" title="Highlight and trace connections (T)" aria-pressed="false"><b>⌁</b><span>Follow threads</span></button>
+  <button class="tool" id="drawBtn" title="Draw on the corkboard (D)" aria-pressed="false"><b>∿</b><span>Draw on wall</span></button>
+  <button class="tool" id="panBtn" title="Pan board" aria-pressed="false"><b>✥</b><span>Move around</span></button>
+  <button class="tool" id="searchBtn" title="Search board"><b>⌕</b><span>Find a clue</span></button>
+  <span class="ink-divider" aria-hidden="true"></span>
+  <button class="tool" id="menuBtn" aria-label="Menu" title="Board settings"><b>▤</b><span>Settings</span></button>
+  <button class="tool" id="helpBtn" title="Help"><b>?</b><span>Guide</span></button>
+  </div>
+  <div class="side-status"><span id="connection" class="connection">● Local</span><span id="saveStatus" role="status" aria-live="polite">Loading…</span></div>
+  <span id="offlineStatus" class="offline-foot">Starting local storage…</span>
+  </div>
+ </aside>
+ <section id="viewport" tabindex="0" aria-label="Idea board canvas">
+  <div id="world">
+   <svg id="sketches" xmlns="http://www.w3.org/2000/svg" aria-label="Handwritten board annotations"></svg>
+   <svg id="strings" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Connections"></svg>
+   <div id="cards"></div>
+  </div>
+ </section>
+  <div id="sketchTools" class="sketch-tools" aria-label="Drawing tools" hidden>
+    <button type="button" data-sketch="pen" aria-pressed="false" title="Freehand pen">Pen</button><button type="button" data-sketch="arrow" aria-pressed="false" title="Handwritten arrow">Arrow</button><button type="button" data-sketch="erase" aria-pressed="false" title="Erase a line">Erase</button><button id="undoSketch" type="button" title="Undo last sketch">Undo</button>
+    <button type="button" data-ink="red" aria-label="Red ink" class="ink-swatch red" aria-pressed="true"></button><button type="button" data-ink="charcoal" aria-label="Charcoal ink" class="ink-swatch charcoal" aria-pressed="false"></button><button type="button" data-ink="cream" aria-label="Cream ink" class="ink-swatch cream" aria-pressed="false"></button><button id="sketchDone" type="button">Done</button>
+  </div>
+  <div id="hint" class="hint" role="status">Drag cards to rearrange · String connects two pins</div>
+  <div class="bottom-controls">
+   <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="zoomReset" title="Reset view">100%</button><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="fitBtn" title="Fit all cards">Fit</button>
+  </div>
+</main>
+<dialog id="editor"><form id="editForm" method="dialog">
+ <div class="dialog-head"><div><small id="editKind">NOTE</small><h2 id="editHeading">Pin a thought</h2></div><button type="button" class="close" data-close="editor" aria-label="Close">×</button></div>
+ <label>Title<input name="title" maxlength="160" required placeholder="Give it a name"></label>
+ <label>Notes<textarea name="body" rows="4" maxlength="12000" placeholder="Write anything…"></textarea></label>
+ <label id="urlLabel" hidden>URL<input name="url" type="url" placeholder="https://"></label>
+ <label>Tag<input name="tag" maxlength="70" placeholder="e.g. research, business"></label>
+ <div id="attachmentArea" hidden><label id="attachmentLabel">Choose a file<input name="asset" type="file"></label><p id="assetName" class="muted"></p></div>
+ <label>Paper<select name="color"><option value="ivory">Ivory</option><option value="ochre">Old gold</option><option value="rose">Rust</option><option value="sage">Sage</option><option value="blue">Faded blue</option></select></label>
+ <div class="paper-lab">
+ <label>Paper material<select name="paperStyle"><option value="auto">Natural random</option><option value="torn">Torn scrap</option><option value="ruled">Notebook page</option><option value="sticky">Sticky note</option><option value="receipt">Long journal strip</option><option value="polaroid">Polaroid frame</option></select></label>
+ <label>Silhouette<select name="paperShape"><option value="auto">Natural (matches material)</option><option value="square">Square</option><option value="portrait">Tall page</option><option value="landscape">Wide scrap</option><option value="strip">Narrow strip</option><option value="round">Round paper</option><option value="tag">Clipped tag</option><option value="scrap">Torn irregular scrap</option></select></label>
+ <div class="paper-preview-row"><div class="preview-stage"><div class="paper-preview" id="paperPreview">your thought.</div></div><div class="paper-sliders">
+ <label>Size <output id="scaleValue">100%</output><input name="paperScale" type="range" min="45" max="230" step="5" value="100"></label>
+ <label>Rotation <output id="angleValue">0°</output><input name="paperAngle" type="range" min="-35" max="35" step="1" value="0"></label>
+ </div></div></div>
+ <div class="dialog-actions"><button type="button" id="deleteCard" class="danger" hidden>Delete pin</button><button class="primary" type="submit">Pin to wall</button></div>
+ </form></dialog>
+<dialog id="edgeDialog"><form id="edgeForm" method="dialog"><div class="dialog-head"><div><small>RED STRING</small><h2>Connect your thoughts</h2></div><button type="button" data-close="edgeDialog" class="close" aria-label="Close">×</button></div><p id="edgeBetween" class="muted"></p><label>Label (optional)<input name="label" maxlength="100" placeholder="e.g. leads to"></label><label>Style<select name="style"><option value="solid">Red thread</option><option value="dashed">Uncertain / dotted</option></select></label><div class="dialog-actions"><button type="button" id="deleteEdge" class="danger" hidden>Remove string</button><button type="submit" class="primary">Tie string</button></div></form></dialog>
+<dialog id="boardDialog"><div class="dialog-head"><div><small>WORKSPACES</small><h2>Your boards</h2></div><button type="button" data-close="boardDialog" class="close" aria-label="Close">×</button></div><div id="boardList"></div><form id="newBoardForm"><label>New board name<input name="name" required maxlength="100" placeholder="Future plans"></label><button type="submit" class="primary">Create board</button></form></dialog>
+<dialog id="menuDialog"><div class="dialog-head"><div><small>RED LEDGER</small><h2>Board settings</h2></div><button type="button" data-close="menuDialog" class="close" aria-label="Close">×</button></div><div class="menu-grid"><button id="renameBtn">Rename board</button><button id="transferBtn">Transfer / back up boards</button><button id="emptyBtn">Clear current board</button><button id="deleteBoardBtn" class="danger">Delete current board</button></div><p class="muted">Backup includes locally stored notes, strings, photos and attached files. Export regularly, especially before clearing browser data. Boards are not automatically synced to other devices.</p></dialog>
+<dialog id="backupDialog"><div class="dialog-head"><div><small>PORTABLE ARCHIVE</small><h2>Take your wall with you.</h2></div><button type="button" data-close="backupDialog" class="close" aria-label="Close">×</button></div>
+<p id="backupSummary" class="muted"></p>
+<p>1. Export a backup here. 2. Move the JSON file to your other device using Files, Drive, email or a cable. 3. Open Red Ledger on that device and import it. Existing boards stay untouched; imports are new copies.</p>
+<div class="menu-grid"><button id="exportBtn">Export current board</button><button id="exportAllBtn">Export all boards</button><button id="importBtn">Choose backup to import</button></div>
+<p id="backupStatus" role="status" class="backup-status"></p><input type="file" accept=".json,application/json" id="importFile" hidden>
+<div id="importPreview" hidden class="import-preview"><h3>Ready to import</h3><p id="importSummary"></p><p class="muted">This creates new boards. Nothing is overwritten.</p><div class="dialog-actions"><button id="cancelImport" type="button">Cancel</button><button id="confirmImport" class="primary" type="button">Import as new copy</button></div></div>
+<p class="muted">Local data is separate on every browser/device. Export often, and verify the imported photo, notes, strings and sketches before deleting any old copy. Backups are not encrypted; keep them private.</p></dialog>
+<dialog id="searchDialog"><div class="dialog-head"><div><small>FIND A CLUE</small><h2>Search this wall</h2></div><button type="button" data-close="searchDialog" class="close" aria-label="Close">×</button></div><label>Search<input id="searchInput" placeholder="Search titles, text, tags or URLs"></label><div id="results"></div></dialog>
+<dialog id="helpDialog"><div class="dialog-head"><div><small>FIELD GUIDE</small><h2>Make connections.</h2></div><button type="button" data-close="helpDialog" class="close" aria-label="Close">×</button></div><p>Pin notes, photos, links and files. Drag the edges of a card to move it; tap it to edit. Select String, tap two pins to create a labeled thread. Follow threads highlights related notes; tap a second pin to trace the shortest connection. Use Draw on wall for pen, arrows, eraser and undo. Change paper material and silhouette independently. Size scales the whole paper, including its handwriting, without stretching it. Resize and rotate with the corner handles. Tap the Red Ledger logo to fold or unfold the tool menu.</p><p>Drag empty cork to pan, pinch or use +/− to zoom. On desktop press N for a note, C for strings and Escape to exit a tool. Press Fit to see everything.</p><p>After the app is cached online, you can return to it offline. On iPhone, use Safari’s Add to Home Screen for an app-like experience. Rotate to landscape for the best view.</p><p>Offline files and notes live in your browser. Use Settings → Transfer / back up boards to export one or all boards and import copies into another device. Clearing website data may remove your boards.</p><button class="primary" data-close="helpDialog">Back to wall</button></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="geometry.js" defer></script>
+<script src="toolkit.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>
