@@ -2,6 +2,8 @@
 
 A private, offline-first idea wall inspired by detective games. Pin your thoughts, connect them with red string, and turn scattered ideas into a visual map.
 
+**[Try Red Ledger live](https://red-ledger-five.vercel.app/)**
+
 ![Red Ledger's hand-illustrated corkboard with five connected ideas](docs/screenshots/idea-wall.jpg)
 
 ## Features
