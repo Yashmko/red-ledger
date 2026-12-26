@@ -40,4 +40,8 @@ All 17 automated tests passed for V7. The interface is designed for low-spec lap
 
 **Privacy:** Your notes and attachments remain in your browser. Devices do not sync automatically. Export backups before changing browsers or clearing website data.
 
+## License
+
+Red Ledger is released under the [MIT License](LICENSE). The bundled Caveat font remains under its own [SIL Open Font License](dist/handwriting-OFL.txt).
+
 [Development history](docs/CHANGELOG.md)
